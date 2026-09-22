@@ -96,7 +96,10 @@ const schema = {
                 { "name": "med_atb_met", "label": "Metronidazol", "composite": ["med_atb_metronidazol", "med_atb_metronidazol_inicio", "med_atb_metronidazol_dura"] },
                 { "name": "med_atb_taz", "label": "Tazocin", "composite": ["med_atb_tazocin", "med_atb_tazocin_inicio", "med_atb_tazocin_dura"] },
                 { "name": "med_atb_flu", "label": "Fluconazol", "composite": ["med_atb_fluconazol", "med_atb_fluconazol_inicio", "med_atb_fluconazol_dura"] },
-                { "name": "med_atb_out", "label": "Outro ATB", "composite": ["med_atb_outros", "med_atb_outros_qual", "med_atb_outros_inicio", "med_atb_outros_dura"] },
+                { "name": "med_atb_out", "label": "Outro ATB 1", "composite": ["med_atb_outros", "med_atb_outros_qual", "med_atb_outros_inicio", "med_atb_outros_dura"] },
+                { "name": "med_atb_out_2", "label": "Outro ATB 2", "composite": ["med_atb_outros_2_nome", "med_atb_outros_2_inicio", "med_atb_outros_2_dura"] },
+                { "name": "med_atb_out_3", "label": "Outro ATB 3", "composite": ["med_atb_outros_3_nome", "med_atb_outros_3_inicio", "med_atb_outros_3_dura"] },
+                { "name": "med_atb_out_4", "label": "Outro ATB 4", "composite": ["med_atb_outros_4_nome", "med_atb_outros_4_inicio", "med_atb_outros_4_dura"] },
 
                 { "name": "med_vaso_dopa", "label": "Dopamina", "composite": ["med_vaso_dopamina", "med_vaso_dopamina_inicio", "med_vaso_dopamina_dura"] },
                 { "name": "med_vaso_dobu", "label": "Dobutamina", "composite": ["med_vaso_dobutamina", "med_vaso_dobutamina_inicio", "med_vaso_dobutamina_dura"] },
@@ -110,12 +113,19 @@ const schema = {
                 { "name": "med_conv_feni", "label": "Fenitoína", "composite": ["med_conv_fenitoina", "med_conv_fenitoina_inicio", "med_conv_fenitoina_dura"] },
                 { "name": "med_conv_mida", "label": "Midazolan", "composite": ["med_conv_midazolan", "med_conv_midazolan_inicio", "med_conv_midazolan_dura"] },
                 { "name": "med_conv_leve", "label": "Levetira.", "composite": ["med_conv_levetiracetam", "med_conv_levetiracetam_inicio", "med_conv_levetiracetam_dura"] },
-                { "name": "med_conv_out", "label": "Outro Conv.", "composite": ["med_conv_outros", "med_conv_outros_qual", "med_conv_outros_inicio", "med_conv_outros_dura"] },
+                { "name": "med_conv_out", "label": "Outro Conv 1", "composite": ["med_conv_outros", "med_conv_outros_qual", "med_conv_outros_inicio", "med_conv_outros_dura"] },
+                { "name": "med_conv_out_2", "label": "Outro Conv 2", "composite": ["med_conv_outros_2_nome", "med_conv_outros_2_inicio", "med_conv_outros_2_dura"] },
+                { "name": "med_conv_out_3", "label": "Outro Conv 3", "composite": ["med_conv_outros_3_nome", "med_conv_outros_3_inicio", "med_conv_outros_3_dura"] },
+                { "name": "med_conv_out_4", "label": "Outro Conv 4", "composite": ["med_conv_outros_4_nome", "med_conv_outros_4_inicio", "med_conv_outros_4_dura"] },
                 { "name": "med_sed_fen", "label": "Fentanila", "composite": ["med_sed_fentanila", "med_sed_fentanila_inicio", "med_sed_fentanila_dura"] },
                 { "name": "med_sed_pan", "label": "Pancurônio", "composite": ["med_sed_pancuronio", "med_sed_pancuronio_inicio", "med_sed_pancuronio_dura"] },
                 { "name": "med_sed_cet", "label": "Cetamina", "composite": ["med_sed_cetamina", "med_sed_cetamina_inicio", "med_sed_cetamina_dura"] },
                 { "name": "med_sed_pre", "label": "Precedex", "composite": ["med_sed_precedex", "med_sed_precedex_inicio", "med_sed_precedex_dura"] },
-                { "name": "med_sed_met", "label": "Metadona", "composite": ["med_sed_metadona", "med_sed_metadona_inicio", "med_sed_metadona_dura"] }
+                { "name": "med_sed_met", "label": "Metadona", "composite": ["med_sed_metadona", "med_sed_metadona_inicio", "med_sed_metadona_dura"] },
+                { "name": "med_sed_out", "label": "Outro Sed 1", "composite": ["med_sed_outros", "med_sed_outros_qual", "med_sed_outros_inicio", "med_sed_outros_dura"] },
+                { "name": "med_sed_out_2", "label": "Outro Sed 2", "composite": ["med_sed_outros_2_nome", "med_sed_outros_2_inicio", "med_sed_outros_2_dura"] },
+                { "name": "med_sed_out_3", "label": "Outro Sed 3", "composite": ["med_sed_outros_3_nome", "med_sed_outros_3_inicio", "med_sed_outros_3_dura"] },
+                { "name": "med_sed_out_4", "label": "Outro Sed 4", "composite": ["med_sed_outros_4_nome", "med_sed_outros_4_inicio", "med_sed_outros_4_dura"] }
             ]
         },
         {
@@ -136,7 +146,11 @@ const schema = {
                 { "name": "med_esp", "label": "Espironolactona", "composite": ["med_espironolactona", "med_espironolactona_inicio", "med_espironolactona_dura"] },
                 { "name": "med_cor", "label": "Corticóide", "composite": ["med_corticoide", "med_corticoide_inicio", "med_corticoide_dura"] },
                 { "name": "med_cin", "label": "Corticóide inal.", "composite": ["med_corticoide_inalatorio", "med_corticoide_inalatorio_inicio", "med_corticoide_inalatorio_dura"] },
-                { "name": "med_out_med", "label": "Outros Med.", "composite": ["med_outros_medicamentos", "med_outros_medicamentos_qual", "med_outros_medicamentos_inicio", "med_outros_medicamentos_dura"] }
+                { "name": "med_ins", "label": "Insulina Reg.", "composite": ["med_insulina_regular", "med_insulina_regular_inicio", "med_insulina_regular_dura"] },
+                { "name": "med_out_med", "label": "Outros Med. 1", "composite": ["med_outros_medicamentos", "med_outros_medicamentos_qual", "med_outros_medicamentos_inicio", "med_outros_medicamentos_dura"] },
+                { "name": "med_out_med_2", "label": "Outros Med. 2", "composite": ["med_outros_medicamentos_2_nome", "med_outros_medicamentos_2_inicio", "med_outros_medicamentos_2_dura"] },
+                { "name": "med_out_med_3", "label": "Outros Med. 3", "composite": ["med_outros_medicamentos_3_nome", "med_outros_medicamentos_3_inicio", "med_outros_medicamentos_3_dura"] },
+                { "name": "med_out_med_4", "label": "Outros Med. 4", "composite": ["med_outros_medicamentos_4_nome", "med_outros_medicamentos_4_inicio", "med_outros_medicamentos_4_dura"] }
             ]
         },
         {
@@ -183,6 +197,10 @@ const schema = {
                 { "name": "ex_aeeg", "label": "aEEG", "composite": ["exames_aeeg", "exames_aeeg_res"] },
                 { "name": "ex_usg_abd", "label": "USG abd", "composite": ["exames_usg_abd", "exames_usg_abd_res"] },
                 { "name": "ex_usg_ren", "label": "USG renal", "composite": ["exames_usg_renal", "exames_usg_renal_res"] },
+                { "name": "ex_tip_sang", "label": "Tipagem Sang.", "composite": ["exames_tipagem_sanguinea", "exames_tipagem_sanguinea_res"] },
+                { "name": "ex_rov", "label": "ROV", "composite": ["exames_rov", "exames_rov_res"] },
+                { "name": "ex_coracao", "label": "Teste Coração", "composite": ["exames_coracaozinho", "exames_coracaozinho_res"] },
+                { "name": "ex_rx_ossos", "label": "Rx Ossos Longos", "composite": ["exames_rx_ossos_longos", "exames_rx_ossos_longos_res"] },
                 { "name": "ex_out_c", "label": "Outro Exame (1)", "composite": ["exames_outros", "exames_outros_qual", "exames_outros_res"] },
                 { "name": "ex_out_c2", "label": "Outro Exame (2)", "composite": ["exames_outros_2", "exames_outros_2_qual", "exames_outros_2_res"] },
                 { "name": "ex_out_c3", "label": "Outro Exame (3)", "composite": ["exames_outros_3", "exames_outros_3_qual", "exames_outros_3_res"] },
@@ -400,10 +418,9 @@ document.addEventListener('DOMContentLoaded', () => {
     function formatValue(val) {
         // Label mapping for old data consistency
         const mapping = {
-            'HAS': 'DGEG',
+            'HAS': 'DHEG',
             'diabetes': 'diabetes tipo 1',
-            'hospitalar': 'hospitalar cirurgico',
-            'gemelaridade': 'Gemelaridade sofrimento fetal agudo'
+            'hospitalar': 'hospitalar cirurgico'
         };
 
         if (Array.isArray(val)) {

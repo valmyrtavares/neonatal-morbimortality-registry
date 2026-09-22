@@ -13,7 +13,7 @@ const schema = {
             "fields": [
                 { "name": "idade_materna", "label": "Idade Materna", "type": "number", "min": 10, "max": 60, "width": "half" },
                 { "name": "consultas_pn", "label": "Número de consultas pré natal", "type": "number", "min": 0, "max": 30, "width": "half" },
-                { "name": "patologias_maternas", "label": "Patologias Maternas", "type": "select", "multiple": true, "options": ["colo curto", "obesidade", "HAC", "DMG", "ITU", "TPP", "pré-eclâmpsia", "sífilis", "hipotireoidismo", "tabagismo", "VAP", "Narguilé", "Doença psiquiátrica", "uso de drogas", "diabetes tipo 1", "DGEG", "eclâmpsia", "vaginose bacteriana", "Outros"] },
+                { "name": "patologias_maternas", "label": "Patologias Maternas", "type": "select", "multiple": true, "options": ["colo curto", "obesidade", "HAC", "DMG", "ITU", "TPP", "pré-eclâmpsia", "Sífilis não tratada", "Sífilis adequadamente tratada", "Sífilis inadequadamente tratada", "hipotireoidismo", "tabagismo", "VAPE", "Narguilé", "Uso de álcool", "Doença psiquiátrica", "uso de drogas", "diabetes tipo 1", "DHEG", "eclâmpsia", "vaginose bacteriana", "Outros"] },
                 { "name": "patologias_psiquiatrica_qual", "label": "Qual doença psiquiátrica?", "type": "text", "showIf": { "field": "patologias_maternas", "includes": "Doença psiquiátrica" }, "placeholder": "Qual?" },
                 { "name": "patologias_drogas_qual", "label": "Qual droga?", "type": "text", "showIf": { "field": "patologias_maternas", "includes": "uso de drogas" }, "placeholder": "Qual?" },
                 { "name": "patologias_maternas_outros", "label": "Qual outra patologia?", "type": "text", "showIf": { "field": "patologias_maternas", "includes": "Outros" }, "placeholder": "Outros" },
@@ -28,7 +28,7 @@ const schema = {
                 { "name": "apresentacao_parto", "label": "Apresentação", "type": "select", "options": ["cefálica", "pélvica", "transversa", "outra"] },
                 { "name": "tempo_amniorrexe_horas", "label": "Tempo de bolsa rota (em horas) :", "type": "number", "min": 0, "max": 1000 },
                 { "name": "tipo_parto", "label": "Tipo de Parto", "type": "select", "options": ["normal", "cesárea", "fórceps", "vácuo"] },
-                { "name": "causas_cesarea", "label": "Causas de cesárea", "type": "select", "multiple": true, "options": ["Mecônio", "Sofrimento fetal agudo", "CIUR", "Doença materna descompensada", "Pré Eclâmpsia", "Eclâmpsia", "Síndrome HELLP", "Apresentação anômala", "Falha de indução", "Desproporção céfalo-pélvica", "Parada de descida", "Cesárea a pedido", "incompatibilidade istmo cervical", "Gemelaridade sofrimento fetal agudo", "Outro"], "showIf": { "field": "tipo_parto", "equals": "cesárea" } },
+                { "name": "causas_cesarea", "label": "Causas de cesárea", "type": "select", "multiple": true, "options": ["Mecônio", "Sofrimento fetal agudo", "CIUR", "Doença materna descompensada", "Pré Eclâmpsia", "Eclâmpsia", "Síndrome HELLP", "Apresentação anômala", "Falha de indução", "Desproporção céfalo-pélvica", "Parada de descida", "Cesárea a pedido", "incompatibilidade istmo cervical", "Gemelaridade mono-mono", "Gemelaridade di-di", "Gemelaridade mono-di", "Iteratividade", "Óbito de 1 gemelar", "DPP", "Distócia funcional", "Prematuridade", "Outro"], "showIf": { "field": "tipo_parto", "equals": "cesárea" } },
                 { "name": "causas_cesarea_outro", "label": "Qual causa de cesária?", "type": "text", "showIf": { "field": "causas_cesarea", "includes": "Outro" }, "placeholder": "Especifique a causa" },
                 { "name": "local_parto", "label": "Local do Parto", "type": "select", "options": ["hospitalar cirurgico", "hospitalar não cirurgico", "não hospitalar"] },
                 { "name": "streptococcus_b", "label": "Streptococcus B", "type": "select", "options": ["positivo", "negativo", "desconhecido"] },
@@ -50,10 +50,10 @@ const schema = {
                 { "name": "apgar_5", "label": "Apgar 5 min", "type": "number", "min": 0, "max": 10, "width": "third" },
                 { "name": "apgar_10", "label": "Apgar 10 min", "type": "number", "min": 0, "max": 10, "width": "third" },
                 { "name": "reanimacao", "label": "Reanimação", "type": "boolean" },
-                { "name": "tipo_reanimacao", "label": "Tipo de Reanimação", "type": "select", "multiple": true, "options": ["Aspiração", "VPP com balão e máscara", "VPP com Baby Puff", "Massagem cardíaca", "IOT na reanimação", "Cateterismo umbilical", "Expansão", "Adrenalina", "Bicarbonato", "IOT fora da reanimação"], "showIf": { "field": "reanimacao", "equals": true } },
+                { "name": "tipo_reanimacao", "label": "Tipo de Reanimação", "type": "select", "multiple": true, "options": ["Aspiração", "Aspiração fora da reanimação", "VPP com balão e máscara", "VPP com Baby Puff", "CPAP na reanimação", "CPAP fora da reanimação", "Oferta de funil O2 na reanimação", "Oferta de funil O2 fora da reanimação", "Massagem cardíaca", "IOT na reanimação", "IOT fora da reanimação", "Cateterismo umbilical", "Expansão", "Adrenalina", "Bicarbonato"], "showIf": { "field": "reanimacao", "equals": true } },
                 { "name": "reanimacao_iot_fora_por_que", "label": "Por que IOT fora da reanimação?", "type": "text", "showIf": { "field": "tipo_reanimacao", "includes": "IOT fora da reanimação" }, "placeholder": "Qual?" },
                 { "name": "temperatura", "label": "Temperatura", "type": "number", "min": 30, "max": 42 },
-                { "name": "dispositivo_usado", "label": "Dispositivo usado:", "type": "select", "options": ["saco plástico", "Colchão térmico"] },
+                { "name": "dispositivo_usado", "label": "Dispositivo usado:", "type": "select", "options": ["saco plástico", "Colchão térmico", "saco plástico/ Colchão térmico"] },
                 { "name": "pam", "label": "PAM", "type": "number", "min": 10, "max": 120 }
             ]
         },
@@ -196,10 +196,22 @@ const schema = {
                 { "name": "med_atb_fluconazol_inicio", "label": "Idade início:", "type": "text", "width": "quarter", "enableIf": { "field": "med_atb_fluconazol", "equals": true } },
                 { "name": "med_atb_fluconazol_dura", "label": "Duração:", "type": "text", "width": "quarter", "enableIf": { "field": "med_atb_fluconazol", "equals": true } },
 
-                { "name": "med_atb_outros", "label": "Outros", "type": "boolean", "width": "half" },
-                { "name": "med_atb_outros_qual", "label": "Qual?", "type": "text", "width": "half", "enableIf": { "field": "med_atb_outros", "equals": true } },
-                { "name": "med_atb_outros_inicio", "label": "Idade início:", "type": "text", "width": "half", "enableIf": { "field": "med_atb_outros", "equals": true } },
-                { "name": "med_atb_outros_dura", "label": "Duração:", "type": "text", "width": "half", "enableIf": { "field": "med_atb_outros", "equals": true } },
+                { "name": "med_atb_outros", "label": "Outros", "type": "boolean", "width": "half", "canRepeat": true, "repeatGroup": "atb_outros" },
+                { "name": "med_atb_outros_qual", "label": "Qual?", "type": "text", "width": "half", "enableIf": { "field": "med_atb_outros", "equals": true }, "placeholder": "Digite aqui..." },
+                { "name": "med_atb_outros_inicio", "label": "Idade início:", "type": "text", "width": "half", "enableIf": { "field": "med_atb_outros", "equals": true }, "placeholder": "Digite aqui..." },
+                { "name": "med_atb_outros_dura", "label": "Duração:", "type": "text", "width": "half", "enableIf": { "field": "med_atb_outros", "equals": true }, "placeholder": "Digite aqui..." },
+
+                { "name": "med_atb_outros_2_nome", "label": "Outro antibiótico:", "type": "text", "width": "half", "placeholder": "Digite o nome do medicamento...", "isRepeat": true, "repeatGroup": "atb_outros", "repeatRow": 2, "marginTop": true, "canRepeat": true },
+                { "name": "med_atb_outros_2_inicio", "label": "Idade início:", "type": "text", "width": "quarter", "placeholder": "Digite aqui...", "isRepeat": true, "repeatGroup": "atb_outros", "repeatRow": 2 },
+                { "name": "med_atb_outros_2_dura", "label": "Duração:", "type": "text", "width": "quarter", "placeholder": "Digite aqui...", "isRepeat": true, "repeatGroup": "atb_outros", "repeatRow": 2, "canRemove": true },
+
+                { "name": "med_atb_outros_3_nome", "label": "Outro antibiótico:", "type": "text", "width": "half", "placeholder": "Digite o nome do medicamento...", "isRepeat": true, "repeatGroup": "atb_outros", "repeatRow": 3, "marginTop": true, "canRepeat": true },
+                { "name": "med_atb_outros_3_inicio", "label": "Idade início:", "type": "text", "width": "quarter", "placeholder": "Digite aqui...", "isRepeat": true, "repeatGroup": "atb_outros", "repeatRow": 3 },
+                { "name": "med_atb_outros_3_dura", "label": "Duração:", "type": "text", "width": "quarter", "placeholder": "Digite aqui...", "isRepeat": true, "repeatGroup": "atb_outros", "repeatRow": 3, "canRemove": true },
+
+                { "name": "med_atb_outros_4_nome", "label": "Outro antibiótico:", "type": "text", "width": "half", "placeholder": "Digite o nome do medicamento...", "isRepeat": true, "repeatGroup": "atb_outros", "repeatRow": 4, "marginTop": true },
+                { "name": "med_atb_outros_4_inicio", "label": "Idade início:", "type": "text", "width": "quarter", "placeholder": "Digite aqui...", "isRepeat": true, "repeatGroup": "atb_outros", "repeatRow": 4 },
+                { "name": "med_atb_outros_4_dura", "label": "Duração:", "type": "text", "width": "quarter", "placeholder": "Digite aqui...", "isRepeat": true, "repeatGroup": "atb_outros", "repeatRow": 4, "canRemove": true },
 
                 { "type": "subtitle", "label": "3- Drogas vasoativas:" },
                 { "name": "med_vaso_dopamina", "label": "Dopamina", "type": "boolean", "width": "half" },
@@ -247,10 +259,22 @@ const schema = {
                 { "name": "med_conv_levetiracetam_inicio", "label": "Idade início:", "type": "text", "width": "quarter", "enableIf": { "field": "med_conv_levetiracetam", "equals": true } },
                 { "name": "med_conv_levetiracetam_dura", "label": "Duração:", "type": "text", "width": "quarter", "enableIf": { "field": "med_conv_levetiracetam", "equals": true } },
 
-                { "name": "med_conv_outros", "label": "Outros", "type": "boolean", "width": "half" },
-                { "name": "med_conv_outros_qual", "label": "Qual?", "type": "text", "width": "half", "enableIf": { "field": "med_conv_outros", "equals": true } },
-                { "name": "med_conv_outros_inicio", "label": "Idade início:", "type": "text", "width": "half", "enableIf": { "field": "med_conv_outros", "equals": true } },
-                { "name": "med_conv_outros_dura", "label": "Duração:", "type": "text", "width": "half", "enableIf": { "field": "med_conv_outros", "equals": true } },
+                { "name": "med_conv_outros", "label": "Outros", "type": "boolean", "width": "half", "canRepeat": true, "repeatGroup": "conv_outros" },
+                { "name": "med_conv_outros_qual", "label": "Qual?", "type": "text", "width": "half", "enableIf": { "field": "med_conv_outros", "equals": true }, "placeholder": "Digite aqui..." },
+                { "name": "med_conv_outros_inicio", "label": "Idade início:", "type": "text", "width": "half", "enableIf": { "field": "med_conv_outros", "equals": true }, "placeholder": "Digite aqui..." },
+                { "name": "med_conv_outros_dura", "label": "Duração:", "type": "text", "width": "half", "enableIf": { "field": "med_conv_outros", "equals": true }, "placeholder": "Digite aqui..." },
+
+                { "name": "med_conv_outros_2_nome", "label": "Outro anticonvulsivante:", "type": "text", "width": "half", "placeholder": "Digite o nome do medicamento...", "isRepeat": true, "repeatGroup": "conv_outros", "repeatRow": 2, "marginTop": true, "canRepeat": true },
+                { "name": "med_conv_outros_2_inicio", "label": "Idade início:", "type": "text", "width": "quarter", "placeholder": "Digite aqui...", "isRepeat": true, "repeatGroup": "conv_outros", "repeatRow": 2 },
+                { "name": "med_conv_outros_2_dura", "label": "Duração:", "type": "text", "width": "quarter", "placeholder": "Digite aqui...", "isRepeat": true, "repeatGroup": "conv_outros", "repeatRow": 2, "canRemove": true },
+
+                { "name": "med_conv_outros_3_nome", "label": "Outro anticonvulsivante:", "type": "text", "width": "half", "placeholder": "Digite o nome do medicamento...", "isRepeat": true, "repeatGroup": "conv_outros", "repeatRow": 3, "marginTop": true, "canRepeat": true },
+                { "name": "med_conv_outros_3_inicio", "label": "Idade início:", "type": "text", "width": "quarter", "placeholder": "Digite aqui...", "isRepeat": true, "repeatGroup": "conv_outros", "repeatRow": 3 },
+                { "name": "med_conv_outros_3_dura", "label": "Duração:", "type": "text", "width": "quarter", "placeholder": "Digite aqui...", "isRepeat": true, "repeatGroup": "conv_outros", "repeatRow": 3, "canRemove": true },
+
+                { "name": "med_conv_outros_4_nome", "label": "Outro anticonvulsivante:", "type": "text", "width": "half", "placeholder": "Digite o nome do medicamento...", "isRepeat": true, "repeatGroup": "conv_outros", "repeatRow": 4, "marginTop": true },
+                { "name": "med_conv_outros_4_inicio", "label": "Idade início:", "type": "text", "width": "quarter", "placeholder": "Digite aqui...", "isRepeat": true, "repeatGroup": "conv_outros", "repeatRow": 4 },
+                { "name": "med_conv_outros_4_dura", "label": "Duração:", "type": "text", "width": "quarter", "placeholder": "Digite aqui...", "isRepeat": true, "repeatGroup": "conv_outros", "repeatRow": 4, "canRemove": true },
 
                 { "type": "subtitle", "label": "5- Sedativos:" },
                 { "name": "med_sed_fentanila", "label": "Fentanila", "type": "boolean", "width": "half" },
@@ -271,7 +295,24 @@ const schema = {
 
                 { "name": "med_sed_metadona", "label": "Metadona", "type": "boolean", "width": "half" },
                 { "name": "med_sed_metadona_inicio", "label": "Idade início:", "type": "text", "width": "quarter", "enableIf": { "field": "med_sed_metadona", "equals": true } },
-                { "name": "med_sed_metadona_dura", "label": "Duração:", "type": "text", "width": "quarter", "enableIf": { "field": "med_sed_metadona", "equals": true } }
+                { "name": "med_sed_metadona_dura", "label": "Duração:", "type": "text", "width": "quarter", "enableIf": { "field": "med_sed_metadona", "equals": true } },
+
+                { "name": "med_sed_outros", "label": "Outros", "type": "boolean", "width": "half", "canRepeat": true, "repeatGroup": "sed_outros" },
+                { "name": "med_sed_outros_qual", "label": "Qual?", "type": "text", "width": "half", "enableIf": { "field": "med_sed_outros", "equals": true }, "placeholder": "Digite aqui..." },
+                { "name": "med_sed_outros_inicio", "label": "Idade início:", "type": "text", "width": "half", "enableIf": { "field": "med_sed_outros", "equals": true }, "placeholder": "Digite aqui..." },
+                { "name": "med_sed_outros_dura", "label": "Duração:", "type": "text", "width": "half", "enableIf": { "field": "med_sed_outros", "equals": true }, "placeholder": "Digite aqui..." },
+
+                { "name": "med_sed_outros_2_nome", "label": "Outro sedativo:", "type": "text", "width": "half", "placeholder": "Digite o nome do medicamento...", "isRepeat": true, "repeatGroup": "sed_outros", "repeatRow": 2, "marginTop": true, "canRepeat": true },
+                { "name": "med_sed_outros_2_inicio", "label": "Idade início:", "type": "text", "width": "quarter", "placeholder": "Digite aqui...", "isRepeat": true, "repeatGroup": "sed_outros", "repeatRow": 2 },
+                { "name": "med_sed_outros_2_dura", "label": "Duração:", "type": "text", "width": "quarter", "placeholder": "Digite aqui...", "isRepeat": true, "repeatGroup": "sed_outros", "repeatRow": 2, "canRemove": true },
+
+                { "name": "med_sed_outros_3_nome", "label": "Outro sedativo:", "type": "text", "width": "half", "placeholder": "Digite o nome do medicamento...", "isRepeat": true, "repeatGroup": "sed_outros", "repeatRow": 3, "marginTop": true, "canRepeat": true },
+                { "name": "med_sed_outros_3_inicio", "label": "Idade início:", "type": "text", "width": "quarter", "placeholder": "Digite aqui...", "isRepeat": true, "repeatGroup": "sed_outros", "repeatRow": 3 },
+                { "name": "med_sed_outros_3_dura", "label": "Duração:", "type": "text", "width": "quarter", "placeholder": "Digite aqui...", "isRepeat": true, "repeatGroup": "sed_outros", "repeatRow": 3, "canRemove": true },
+
+                { "name": "med_sed_outros_4_nome", "label": "Outro sedativo:", "type": "text", "width": "half", "placeholder": "Digite o nome do medicamento...", "isRepeat": true, "repeatGroup": "sed_outros", "repeatRow": 4, "marginTop": true },
+                { "name": "med_sed_outros_4_inicio", "label": "Idade início:", "type": "text", "width": "quarter", "placeholder": "Digite aqui...", "isRepeat": true, "repeatGroup": "sed_outros", "repeatRow": 4 },
+                { "name": "med_sed_outros_4_dura", "label": "Duração:", "type": "text", "width": "quarter", "placeholder": "Digite aqui...", "isRepeat": true, "repeatGroup": "sed_outros", "repeatRow": 4, "canRemove": true }
             ]
         },
         {
@@ -330,10 +371,30 @@ const schema = {
                 { "name": "med_corticoide_inalatorio_inicio", "label": "Idade início:", "type": "text", "width": "quarter", "enableIf": { "field": "med_corticoide_inalatorio", "equals": true } },
                 { "name": "med_corticoide_inalatorio_dura", "label": "Duração:", "type": "text", "width": "quarter", "enableIf": { "field": "med_corticoide_inalatorio", "equals": true } },
 
-                { "name": "med_outros_medicamentos", "label": "Outros", "type": "boolean", "width": "half" },
-                { "name": "med_outros_medicamentos_qual", "label": "Qual?", "type": "text", "width": "half", "enableIf": { "field": "med_outros_medicamentos", "equals": true } },
-                { "name": "med_outros_medicamentos_inicio", "label": "Idade início:", "type": "text", "width": "half", "enableIf": { "field": "med_outros_medicamentos", "equals": true } },
-                { "name": "med_outros_medicamentos_dura", "label": "Duração:", "type": "text", "width": "half", "enableIf": { "field": "med_outros_medicamentos", "equals": true } }
+                { "name": "med_insulina_regular", "label": "Insulina regular", "type": "boolean", "width": "half" },
+                { "name": "med_insulina_regular_inicio", "label": "Idade início:", "type": "text", "width": "quarter", "enableIf": { "field": "med_insulina_regular", "equals": true } },
+                { "name": "med_insulina_regular_dura", "label": "Duração:", "type": "text", "width": "quarter", "enableIf": { "field": "med_insulina_regular", "equals": true } },
+
+                { "name": "med_hydrocortisona", "label": "Hidrocortisona", "type": "boolean", "width": "half" },
+                { "name": "med_hydrocortisona_inicio", "label": "Idade início:", "type": "text", "width": "quarter", "enableIf": { "field": "med_hydrocortisona", "equals": true } },
+                { "name": "med_hydrocortisona_dura", "label": "Duração:", "type": "text", "width": "quarter", "enableIf": { "field": "med_hydrocortisona", "equals": true } },
+
+                { "name": "med_outros_medicamentos", "label": "Outros", "type": "boolean", "width": "half", "canRepeat": true, "repeatGroup": "outros_medicamentos" },
+                { "name": "med_outros_medicamentos_qual", "label": "Qual?", "type": "text", "width": "half", "enableIf": { "field": "med_outros_medicamentos", "equals": true }, "placeholder": "Digite aqui..." },
+                { "name": "med_outros_medicamentos_inicio", "label": "Idade início:", "type": "text", "width": "half", "enableIf": { "field": "med_outros_medicamentos", "equals": true }, "placeholder": "Digite aqui..." },
+                { "name": "med_outros_medicamentos_dura", "label": "Duração:", "type": "text", "width": "half", "enableIf": { "field": "med_outros_medicamentos", "equals": true }, "placeholder": "Digite aqui..." },
+
+                { "name": "med_outros_medicamentos_2_nome", "label": "Outro medicamento:", "type": "text", "width": "half", "placeholder": "Digite o nome do medicamento...", "isRepeat": true, "repeatGroup": "outros_medicamentos", "repeatRow": 2, "marginTop": true, "canRepeat": true },
+                { "name": "med_outros_medicamentos_2_inicio", "label": "Idade início:", "type": "text", "width": "quarter", "placeholder": "Digite aqui...", "isRepeat": true, "repeatGroup": "outros_medicamentos", "repeatRow": 2 },
+                { "name": "med_outros_medicamentos_2_dura", "label": "Duração:", "type": "text", "width": "quarter", "placeholder": "Digite aqui...", "isRepeat": true, "repeatGroup": "outros_medicamentos", "repeatRow": 2, "canRemove": true },
+
+                { "name": "med_outros_medicamentos_3_nome", "label": "Outro medicamento:", "type": "text", "width": "half", "placeholder": "Digite o nome do medicamento...", "isRepeat": true, "repeatGroup": "outros_medicamentos", "repeatRow": 3, "marginTop": true, "canRepeat": true },
+                { "name": "med_outros_medicamentos_3_inicio", "label": "Idade início:", "type": "text", "width": "quarter", "placeholder": "Digite aqui...", "isRepeat": true, "repeatGroup": "outros_medicamentos", "repeatRow": 3 },
+                { "name": "med_outros_medicamentos_3_dura", "label": "Duração:", "type": "text", "width": "quarter", "placeholder": "Digite aqui...", "isRepeat": true, "repeatGroup": "outros_medicamentos", "repeatRow": 3, "canRemove": true },
+
+                { "name": "med_outros_medicamentos_4_nome", "label": "Outro medicamento:", "type": "text", "width": "half", "placeholder": "Digite o nome do medicamento...", "isRepeat": true, "repeatGroup": "outros_medicamentos", "repeatRow": 4, "marginTop": true },
+                { "name": "med_outros_medicamentos_4_inicio", "label": "Idade início:", "type": "text", "width": "quarter", "placeholder": "Digite aqui...", "isRepeat": true, "repeatGroup": "outros_medicamentos", "repeatRow": 4 },
+                { "name": "med_outros_medicamentos_4_dura", "label": "Duração:", "type": "text", "width": "quarter", "placeholder": "Digite aqui...", "isRepeat": true, "repeatGroup": "outros_medicamentos", "repeatRow": 4, "canRemove": true }
             ]
         },
         {
@@ -354,8 +415,8 @@ const schema = {
         {
             "title": "NUTRIÇÃO",
             "fields": [
-                { "name": "nutricao_imunoterapia_colostro", "label": "Imunoterapia com colostro:", "type": "boolean", "width": "half" },
-                { "name": "nutricao_imunoterapia_duracao", "label": "Duração (dias):", "type": "text", "width": "half", "enableIf": { "field": "nutricao_imunoterapia_colostro", "equals": true } },
+                { "name": "nutricao_imunoterapia_colostro", "label": "Imunoterapia com colostro (início):", "type": "date", "width": "half" },
+                { "name": "nutricao_imunoterapia_duracao", "label": "Duração (dias):", "type": "text", "width": "half", "enableIf": { "field": "nutricao_imunoterapia_colostro", "notEmpty": true } },
 
                 { "name": "nutricao_enteral_trofica_inicio", "label": "Enteral trófica (início):", "type": "date", "width": "half" },
                 { "name": "nutricao_enteral_trofica_dura", "label": "Duração (dias):", "type": "text", "width": "half", "enableIf": { "field": "nutricao_enteral_trofica_inicio", "notEmpty": true } },
@@ -421,29 +482,41 @@ const schema = {
                 { "name": "exames_usg_renal", "label": "USG renal", "type": "boolean", "width": "half" },
                 { "name": "exames_usg_renal_res", "label": "Resultado:", "type": "text", "width": "half", "enableIf": { "field": "exames_usg_renal", "equals": true } },
 
+                { "name": "exames_tipagem_sanguinea", "label": "Tipagem sanguínea", "type": "boolean", "width": "half" },
+                { "name": "exames_tipagem_sanguinea_res", "label": "Resultado:", "type": "text", "width": "half", "enableIf": { "field": "exames_tipagem_sanguinea", "equals": true } },
+
+                { "name": "exames_rov", "label": "ROV", "type": "boolean", "width": "half" },
+                { "name": "exames_rov_res", "label": "Resultado:", "type": "text", "width": "half", "enableIf": { "field": "exames_rov", "equals": true } },
+
+                { "name": "exames_coracaozinho", "label": "Teste do coraçãozinho", "type": "boolean", "width": "half" },
+                { "name": "exames_coracaozinho_res", "label": "Resultado:", "type": "text", "width": "half", "enableIf": { "field": "exames_coracaozinho", "equals": true } },
+
+                { "name": "exames_rx_ossos_longos", "label": "Radiografia de ossos longos", "type": "boolean", "width": "half" },
+                { "name": "exames_rx_ossos_longos_res", "label": "Resultado:", "type": "text", "width": "half", "enableIf": { "field": "exames_rx_ossos_longos", "equals": true } },
+
                 { "name": "exames_outros", "label": "Outros", "type": "boolean", "width": "half", "canRepeat": true, "repeatGroup": "ex_out" },
                 { "name": "exames_outros_qual", "label": "Qual?", "type": "text", "width": "quarter", "enableIf": { "field": "exames_outros", "equals": true } },
                 { "name": "exames_outros_res", "label": "Resultado:", "type": "text", "width": "quarter", "enableIf": { "field": "exames_outros", "equals": true } },
 
-                { "name": "exames_outros_2", "label": "Outros (2)", "type": "boolean", "width": "half", "canRepeat": true, "repeatGroup": "ex_out", "isRepeat": true },
-                { "name": "exames_outros_2_qual", "label": "Qual?", "type": "text", "width": "quarter", "enableIf": { "field": "exames_outros_2", "equals": true }, "isRepeat": true },
-                { "name": "exames_outros_2_res", "label": "Resultado:", "type": "text", "width": "quarter", "enableIf": { "field": "exames_outros_2", "equals": true }, "isRepeat": true },
+                { "name": "exames_outros_2", "label": "Outros (2)", "type": "boolean", "width": "half", "canRepeat": true, "repeatGroup": "ex_out", "isRepeat": true, "repeatRow": 2, "marginTop": true },
+                { "name": "exames_outros_2_qual", "label": "Qual?", "type": "text", "width": "quarter", "enableIf": { "field": "exames_outros_2", "equals": true }, "isRepeat": true, "repeatGroup": "ex_out", "repeatRow": 2 },
+                { "name": "exames_outros_2_res", "label": "Resultado:", "type": "text", "width": "quarter", "enableIf": { "field": "exames_outros_2", "equals": true }, "isRepeat": true, "repeatGroup": "ex_out", "repeatRow": 2, "canRemove": true },
 
-                { "name": "exames_outros_3", "label": "Outros (3)", "type": "boolean", "width": "half", "canRepeat": true, "repeatGroup": "ex_out", "isRepeat": true },
-                { "name": "exames_outros_3_qual", "label": "Qual?", "type": "text", "width": "quarter", "enableIf": { "field": "exames_outros_3", "equals": true }, "isRepeat": true },
-                { "name": "exames_outros_3_res", "label": "Resultado:", "type": "text", "width": "quarter", "enableIf": { "field": "exames_outros_3", "equals": true }, "isRepeat": true },
+                { "name": "exames_outros_3", "label": "Outros (3)", "type": "boolean", "width": "half", "canRepeat": true, "repeatGroup": "ex_out", "isRepeat": true, "repeatRow": 3, "marginTop": true },
+                { "name": "exames_outros_3_qual", "label": "Qual?", "type": "text", "width": "quarter", "enableIf": { "field": "exames_outros_3", "equals": true }, "isRepeat": true, "repeatGroup": "ex_out", "repeatRow": 3 },
+                { "name": "exames_outros_3_res", "label": "Resultado:", "type": "text", "width": "quarter", "enableIf": { "field": "exames_outros_3", "equals": true }, "isRepeat": true, "repeatGroup": "ex_out", "repeatRow": 3, "canRemove": true },
 
-                { "name": "exames_outros_4", "label": "Outros (4)", "type": "boolean", "width": "half", "canRepeat": true, "repeatGroup": "ex_out", "isRepeat": true },
-                { "name": "exames_outros_4_qual", "label": "Qual?", "type": "text", "width": "quarter", "enableIf": { "field": "exames_outros_4", "equals": true }, "isRepeat": true },
-                { "name": "exames_outros_4_res", "label": "Resultado:", "type": "text", "width": "quarter", "enableIf": { "field": "exames_outros_4", "equals": true }, "isRepeat": true },
+                { "name": "exames_outros_4", "label": "Outros (4)", "type": "boolean", "width": "half", "canRepeat": true, "repeatGroup": "ex_out", "isRepeat": true, "repeatRow": 4, "marginTop": true },
+                { "name": "exames_outros_4_qual", "label": "Qual?", "type": "text", "width": "quarter", "enableIf": { "field": "exames_outros_4", "equals": true }, "isRepeat": true, "repeatGroup": "ex_out", "repeatRow": 4 },
+                { "name": "exames_outros_4_res", "label": "Resultado:", "type": "text", "width": "quarter", "enableIf": { "field": "exames_outros_4", "equals": true }, "isRepeat": true, "repeatGroup": "ex_out", "repeatRow": 4, "canRemove": true },
 
-                { "name": "exames_outros_5", "label": "Outros (5)", "type": "boolean", "width": "half", "canRepeat": true, "repeatGroup": "ex_out", "isRepeat": true },
-                { "name": "exames_outros_5_qual", "label": "Qual?", "type": "text", "width": "quarter", "enableIf": { "field": "exames_outros_5", "equals": true }, "isRepeat": true },
-                { "name": "exames_outros_5_res", "label": "Resultado:", "type": "text", "width": "quarter", "enableIf": { "field": "exames_outros_5", "equals": true }, "isRepeat": true },
+                { "name": "exames_outros_5", "label": "Outros (5)", "type": "boolean", "width": "half", "canRepeat": true, "repeatGroup": "ex_out", "isRepeat": true, "repeatRow": 5, "marginTop": true },
+                { "name": "exames_outros_5_qual", "label": "Qual?", "type": "text", "width": "quarter", "enableIf": { "field": "exames_outros_5", "equals": true }, "isRepeat": true, "repeatGroup": "ex_out", "repeatRow": 5 },
+                { "name": "exames_outros_5_res", "label": "Resultado:", "type": "text", "width": "quarter", "enableIf": { "field": "exames_outros_5", "equals": true }, "isRepeat": true, "repeatGroup": "ex_out", "repeatRow": 5, "canRemove": true },
 
-                { "name": "exames_outros_6", "label": "Outros (6)", "type": "boolean", "width": "half", "canRepeat": true, "repeatGroup": "ex_out", "isRepeat": true },
-                { "name": "exames_outros_6_qual", "label": "Qual?", "type": "text", "width": "quarter", "enableIf": { "field": "exames_outros_6", "equals": true }, "isRepeat": true },
-                { "name": "exames_outros_6_res", "label": "Resultado:", "type": "text", "width": "quarter", "enableIf": { "field": "exames_outros_6", "equals": true }, "isRepeat": true }
+                { "name": "exames_outros_6", "label": "Outros (6)", "type": "boolean", "width": "half", "canRepeat": true, "repeatGroup": "ex_out", "isRepeat": true, "repeatRow": 6, "marginTop": true },
+                { "name": "exames_outros_6_qual", "label": "Qual?", "type": "text", "width": "quarter", "enableIf": { "field": "exames_outros_6", "equals": true }, "isRepeat": true, "repeatGroup": "ex_out", "repeatRow": 6 },
+                { "name": "exames_outros_6_res", "label": "Resultado:", "type": "text", "width": "quarter", "enableIf": { "field": "exames_outros_6", "equals": true }, "isRepeat": true, "repeatGroup": "ex_out", "repeatRow": 6, "canRemove": true }
             ]
         },
         {
@@ -569,7 +642,24 @@ document.addEventListener('DOMContentLoaded', () => {
                 } else if (field.type === 'textarea') {
                     inputHtml = `<label for="f_${field.name}">${field.label}</label><textarea id="f_${field.name}" name="${field.name}" ${field.required ? 'required' : ''} ${field.enableIf ? 'disabled' : ''} placeholder="${field.placeholder || 'Digite aqui...'}" rows="4"></textarea>`;
                 } else {
-                    inputHtml = `<label for="f_${field.name}">${field.label}</label><input type="${field.type}" id="f_${field.name}" name="${field.name}" ${field.required ? 'required' : ''} ${field.enableIf ? 'disabled' : ''} ${field.min !== undefined ? `min="${field.min}"` : ''} ${field.max !== undefined ? `max="${field.max}"` : ''} step="any" placeholder="${field.placeholder || 'Digite aqui...'}">`;
+                    let plusBtn = '';
+                    if (field.canRepeat) {
+                        plusBtn = `<button type="button" class="plus-btn" id="btn_plus_${field.name}" onclick="showNextRepeat('${field.repeatGroup}')" title="Adicionar outra linha">+</button>`;
+                    }
+                    let minusBtn = '';
+                    if (field.canRemove) {
+                        minusBtn = `<button type="button" class="minus-btn" id="btn_minus_${field.name}" onclick="hideRepeatRow('${field.repeatGroup}', ${field.repeatRow})" title="Remover esta linha">-</button>`;
+                    }
+                    if (plusBtn || minusBtn) {
+                        inputHtml = `<label for="f_${field.name}">${field.label}</label>
+                                     <div style="display: flex; align-items: center; gap: 10px;">
+                                         <input type="${field.type}" id="f_${field.name}" name="${field.name}" ${field.required ? 'required' : ''} ${field.enableIf ? 'disabled' : ''} ${field.min !== undefined ? `min="${field.min}"` : ''} ${field.max !== undefined ? `max="${field.max}"` : ''} step="any" placeholder="${field.placeholder || 'Digite aqui...'}">
+                                         ${plusBtn}
+                                         ${minusBtn}
+                                     </div>`;
+                    } else {
+                        inputHtml = `<label for="f_${field.name}">${field.label}</label><input type="${field.type}" id="f_${field.name}" name="${field.name}" ${field.required ? 'required' : ''} ${field.enableIf ? 'disabled' : ''} ${field.min !== undefined ? `min="${field.min}"` : ''} ${field.max !== undefined ? `max="${field.max}"` : ''} step="any" placeholder="${field.placeholder || 'Digite aqui...'}">`;
+                    }
                 }
 
                 group.innerHTML = inputHtml;
@@ -936,7 +1026,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (f.type === 'subtitle') return;
                 
                 const groupEl = document.querySelector(`.form-group[data-name="${f.name}"]`);
-                if (groupEl && !groupEl.classList.contains('hidden-field')) {
+                if (groupEl && !groupEl.classList.contains('hidden-field') && !groupEl.classList.contains('hidden-repeat')) {
                     let val = currentData[f.name];
                     let originalVal = originalPatientData ? originalPatientData[f.name] : undefined;
 
@@ -944,10 +1034,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     const fmt = (v) => {
                         // Label mapping for consistency
                         const mapping = {
-                            'HAS': 'DGEG',
+                            'HAS': 'DHEG',
                             'diabetes': 'diabetes tipo 1',
-                            'hospitalar': 'hospitalar cirurgico',
-                            'gemelaridade': 'Gemelaridade sofrimento fetal agudo'
+                            'hospitalar': 'hospitalar cirurgico'
                         };
 
                         if (Array.isArray(v)) {
@@ -1009,27 +1098,79 @@ document.addEventListener('DOMContentLoaded', () => {
     window.showNextRepeat = function(groupName) {
         const repeatFields = schema.sections.flatMap(s => s.fields).filter(f => f.repeatGroup === groupName && f.isRepeat);
         
+        const handledRows = new Set();
         for (const field of repeatFields) {
+            const rowKey = field.repeatRow ? `${groupName}_row_${field.repeatRow}` : field.name;
+            if (handledRows.has(rowKey)) continue;
+
             const groupEl = document.querySelector(`.form-group[data-name="${field.name}"]`);
             if (groupEl && groupEl.classList.contains('hidden-repeat')) {
-                // Unhide this field and its related qual/res fields
-                groupEl.classList.remove('hidden-repeat');
-                
-                // Find fields that enableIf this one
-                const relatedFields = schema.sections.flatMap(s => s.fields).filter(f => f.enableIf && f.enableIf.field === field.name);
-                relatedFields.forEach(rf => {
-                    const rfEl = document.querySelector(`.form-group[data-name="${rf.name}"]`);
-                    if (rfEl) rfEl.classList.remove('hidden-repeat');
+                const fieldsInRow = field.repeatRow 
+                    ? repeatFields.filter(f => f.repeatRow === field.repeatRow)
+                    : [field];
+
+                fieldsInRow.forEach(f => {
+                    const fEl = document.querySelector(`.form-group[data-name="${f.name}"]`);
+                    if (fEl) fEl.classList.remove('hidden-repeat');
+                    
+                    const related = schema.sections.flatMap(s => s.fields).filter(rf => rf.enableIf && rf.enableIf.field === f.name);
+                    related.forEach(rf => {
+                        const rfEl = document.querySelector(`.form-group[data-name="${rf.name}"]`);
+                        if (rfEl) rfEl.classList.remove('hidden-repeat');
+                    });
                 });
-                
-                // If it was in a row that was hidden, we might need to fix the row too
+
                 const row = groupEl.closest('.form-row');
                 if (row) row.style.display = 'flex';
                 
-                return; // Only show one at a time
+                return;
             }
+            handledRows.add(rowKey);
         }
         alert("Limite de campos adicionais atingido.");
+    };
+
+    window.hideRepeatRow = function(groupName, repeatRow) {
+        const repeatFields = schema.sections.flatMap(s => s.fields).filter(f => f.repeatGroup === groupName && f.repeatRow === repeatRow);
+        
+        const allTargetFields = [...repeatFields];
+        repeatFields.forEach(rf => {
+            const rel = schema.sections.flatMap(s => s.fields).filter(f => f.enableIf && f.enableIf.field === rf.name);
+            rel.forEach(r => {
+                if (!allTargetFields.some(x => x.name === r.name)) {
+                    allTargetFields.push(r);
+                }
+            });
+        });
+
+        const targetRows = new Set();
+
+        allTargetFields.forEach(f => {
+            const fEl = document.querySelector(`.form-group[data-name="${f.name}"]`);
+            if (fEl) {
+                fEl.classList.add('hidden-repeat');
+                const row = fEl.closest('.form-row');
+                if (row) targetRows.add(row);
+                
+                const input = document.getElementById(`f_${f.name}`);
+                if (input) {
+                    if (input.type === 'checkbox') input.checked = false;
+                    else input.value = '';
+                }
+                const checks = document.querySelectorAll(`input[name="${f.name}"]`);
+                checks.forEach(c => c.checked = false);
+            }
+        });
+
+        targetRows.forEach(targetRow => {
+            const visibleChildren = Array.from(targetRow.querySelectorAll('.form-group')).filter(g => !g.classList.contains('hidden-repeat') && !g.classList.contains('hidden-field'));
+            if (visibleChildren.length === 0) {
+                targetRow.style.display = 'none';
+            }
+        });
+
+        if (typeof saveDraft === 'function') saveDraft();
+        if (typeof updateVisibility === 'function') updateVisibility();
     };
 
     function updateVisibility() {
