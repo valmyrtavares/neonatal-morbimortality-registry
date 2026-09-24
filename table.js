@@ -242,6 +242,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const tableBody = document.getElementById('tableBody');
     const searchInput = document.getElementById('searchInput');
     const columnCounter = document.getElementById('columnCounter');
+    const recordCounter = document.getElementById('recordCounter');
     const exportBtn = document.getElementById('exportAllBtn');
     const clearFiltersBtn = document.getElementById('clearFiltersBtn');
 
@@ -280,6 +281,7 @@ document.addEventListener('DOMContentLoaded', () => {
             patients = data || [];
             
             if (patients.length === 0) {
+                if (recordCounter) recordCounter.textContent = '0 registros';
                 tableBody.innerHTML = `<tr><td colspan="${selectedColumns.length + 1}" style="text-align: center; padding: 4rem; color: var(--text-secondary);">
                     <div style="font-size: 3rem; margin-bottom: 1rem;">📭</div>
                     <strong>Banco de dados vazio</strong><br>
@@ -456,6 +458,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 String(val).toLowerCase().includes(q)
             );
         });
+
+        if (recordCounter) {
+            if (q.trim()) {
+                recordCounter.textContent = `${filtered.length} de ${patients.length} registros`;
+            } else {
+                recordCounter.textContent = `${patients.length} ${patients.length === 1 ? 'registro' : 'registros'}`;
+            }
+        }
 
         if (filtered.length === 0) {
             tableBody.innerHTML = `<tr><td colspan="${selectedColumns.length + 1}" style="text-align: center; padding: 3rem; color: var(--text-secondary);">Nenhum resultado encontrado.</td></tr>`;
