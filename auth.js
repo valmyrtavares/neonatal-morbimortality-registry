@@ -1,4 +1,52 @@
 (function() {
+    // Altere para false para reativar o aplicativo normalmente
+    const APP_SUSPENDED = true;
+
+    if (APP_SUSPENDED) {
+        document.documentElement.classList.add('app-suspended');
+        window.supabase = null;
+        window.supabaseReady = false;
+
+        function showSuspensionScreen() {
+            document.body.innerHTML = `
+                <div class="suspension-overlay" id="suspensionOverlay" role="dialog" aria-modal="true" aria-labelledby="suspensionTitle">
+                    <div class="suspension-card">
+                        <div class="suspension-icon" aria-hidden="true">⚠️</div>
+                        <h2 id="suspensionTitle">Aplicativo Neonatal parcialmente fora do ar por pendência financeira.</h2>
+                        <p>Entre em contato com o suporte</p>
+                        <button type="button" id="suspensionCloseBtn">Entendi</button>
+                    </div>
+                </div>
+            `;
+
+            const closeBtn = document.getElementById('suspensionCloseBtn');
+            if (closeBtn) {
+                closeBtn.addEventListener('click', () => {
+                    try {
+                        window.open('', '_self');
+                        window.close();
+                    } catch (e) {
+                        // Ignora restrições do navegador ao fechar aba
+                    }
+
+                    setTimeout(() => {
+                        window.location.replace('about:blank');
+                    }, 150);
+                });
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', (e) => {
+                e.stopImmediatePropagation();
+                showSuspensionScreen();
+            }, true);
+        } else {
+            showSuspensionScreen();
+        }
+        return;
+    }
+
     const FIXED_EMAIL = 'registro@neonatal.com';
 
     async function checkAuth() {
